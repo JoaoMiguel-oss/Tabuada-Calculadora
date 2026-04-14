@@ -1,0 +1,34 @@
+//seleção de elementos
+const multiplicationForm = document.querySelector("#multiplication-form");
+const numberInput = document.querySelector("#number");
+const multiplicationInput = document.querySelector("#multiplication");
+const multiplicationTable = document.querySelector("#multiplication-operations");
+const multiplicationTitle = document.querySelector("#multiplication-title span");
+
+//funções
+const createTable = function(number, multiplicatorNumber) {
+    multiplicationTable.innerHTML = "";
+
+    for(let i = 1; i <= multiplicatorNumber; i++) {
+        const result = number * i;
+        
+        const template = `<div class="row">
+            <div class="operation">${number} x ${i} = </div>
+            <div class="result">${result}</div>
+        </div>`;
+
+        multiplicationTable.innerHTML += template;
+    };
+};
+
+//eventos
+multiplicationForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const multiplicationNumber = +numberInput.value;
+    const multiplicatorNumber = +multiplicationInput.value;
+
+    if(!multiplicationNumber || !multiplicatorNumber) return;
+
+    createTable(multiplicationNumber, multiplicatorNumber);
+});
